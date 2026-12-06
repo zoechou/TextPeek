@@ -14,10 +14,12 @@ Press Space in Finder (Quick Look) to preview:
 
 ```sh
 brew tap zoechou/tap
+brew trust zoechou/tap        # Homebrew 7+ only loads casks from taps you trust
 brew install --cask textpeek
+open -a TextPeek              # open once to register the Quick Look extension
 ```
 
-Open TextPeek.app once after installing. If pressing Space does nothing:
+If pressing Space still does nothing:
 
 1. System Settings → General → Login Items & Extensions → Quick Look → enable **TextPeek**
 2. Run `qlmanage -r && qlmanage -r cache`

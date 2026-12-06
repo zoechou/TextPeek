@@ -14,10 +14,12 @@
 
 ```sh
 brew tap zoechou/tap
+brew trust zoechou/tap        # Homebrew 7 以上只會載入你信任的第三方 tap
 brew install --cask textpeek
+open -a TextPeek              # 打開一次，Quick Look 延伸功能才會註冊
 ```
 
-裝好之後開一次 TextPeek.app。如果按空白鍵沒有反應：
+如果按空白鍵還是沒有反應：
 
 1. 系統設定 → 一般 → 登入項目與延伸功能 → Quick Look → 勾選 **TextPeek**
 2. 執行 `qlmanage -r && qlmanage -r cache`
