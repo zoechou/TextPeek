@@ -1,0 +1,33 @@
+cask "textpeek" do
+  version "0.1.0"
+  sha256 "REPLACE_WITH_SHA256"
+
+  url "https://github.com/zoechou-rzlv/TextPeek/releases/download/v#{version}/TextPeek-#{version}.zip"
+  name "TextPeek"
+  desc "Quick Look previews for Markdown, YAML, TOML and other plain-text files"
+  homepage "https://github.com/zoechou-rzlv/TextPeek"
+
+  depends_on macos: ">= :monterey"
+  depends_on arch: :arm64
+
+  app "TextPeek.app"
+
+  # The app is ad-hoc signed (not notarized): drop the quarantine flag so Gatekeeper
+  # does not block the Quick Look extension, then register it with the system.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/TextPeek.app"]
+    system_command "/usr/bin/pluginkit",
+                   args: ["-a", "#{appdir}/TextPeek.app/Contents/PlugIns/TextPeekPreview.appex"]
+    system_command "/usr/bin/qlmanage", args: ["-r"]
+  end
+
+  uninstall quit: "com.zoechou.TextPeek"
+
+  caveats <<~EOS
+    If previews do not show up:
+      1. Open TextPeek once.
+      2. System Settings → General → Login Items & Extensions → Quick Look → enable TextPeek.
+      3. Run: qlmanage -r && qlmanage -r cache
+  EOS
+end

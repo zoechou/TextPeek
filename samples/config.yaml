@@ -1,0 +1,23 @@
+# Service config
+version: 3
+name: "my-app"
+enabled: true
+timeout: 1.5e3
+anchors:
+  base: &base
+    image: nginx:1.25
+  web:
+    <<: *base
+    ports:
+      - "80:80"
+      - 443
+    env: !!str null
+list:
+  - name: alice # inline comment
+    url: http://example.com/#frag
+  - it's fine
+multi: |
+  line one
+  line two
+---
+second: doc
