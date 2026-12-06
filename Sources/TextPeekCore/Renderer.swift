@@ -44,8 +44,11 @@ public enum Renderer {
 
         if language == .markdown {
             let (frontMatter, fmLang, content) = Markdown.splitFrontMatter(normalized)
-            var html = Markdown.toHTML(content)
+            var math = MathExtractor()
+            var html = Markdown.toHTML(math.extract(content))
             html = Markdown.highlightCodeBlocks(html)
+            html = math.restore(in: html)
+            html = Alerts.apply(html)
             if let baseURL { html = Markdown.inlineLocalImages(html, baseURL: baseURL) }
             var fm = ""
             if let frontMatter, let fmLang {
@@ -53,9 +56,8 @@ public enum Renderer {
                 fm = "<details class=\"front-matter\" open><summary>Front matter</summary><pre class=\"hl\"><code>\(lines)</code></pre></details>"
             }
             body = "\(notice)<article class=\"markdown-body\">\(fm)\(html)</article>"
-            if html.contains("<pre class=\"mermaid\">"), let script = Assets.mermaidScript {
-                body += Assets.mermaidBootstrap(script)
-            }
+            if html.contains("<pre class=\"mermaid\">") { body += Assets.mermaidBootstrap() }
+            if html.contains("class=\"math math-") { body += Assets.katexBootstrap() }
         } else {
             var lines = Highlighter.highlight(normalized, language: language)
             if lines.count > 1, lines.last == "" { lines.removeLast() }   // trailing newline

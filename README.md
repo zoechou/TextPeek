@@ -4,7 +4,7 @@
 
 Press Space in Finder (Quick Look) to preview:
 
-- **Markdown**: full GFM rendering (tables, task lists, strikethrough, footnotes, autolinks), YAML / TOML front matter, syntax-highlighted code blocks, **Mermaid diagrams**
+- **Markdown**: full GFM rendering (tables, task lists, strikethrough, footnotes, autolinks), YAML / TOML front matter, syntax-highlighted code blocks, **Mermaid diagrams**, **math** (`$…$`, `$$…$$`, ```` ```math ````, via KaTeX), and GitHub **alerts** (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`)
 - **YAML / TOML / INI / .env**: syntax highlighting + line numbers
 - **Most text files**: JSON, XML, Shell, Python, JS/TS, Swift, Go, Rust, C family, SQL, Lua, CSS, logs…
 - Follows the system light / dark appearance
@@ -51,10 +51,10 @@ notarize, and drop the postflight step.
 | Path | Purpose |
 |------|---------|
 | `Sources/TextPeekCore` | Rendering core: cmark-gfm (Markdown), lightweight syntax highlighter, HTML/CSS theme |
-| `Sources/TextPeekPreview` | Quick Look extension (view-based, hosts a `WKWebView` so Mermaid's JavaScript can run) |
+| `Sources/TextPeekPreview` | Quick Look extension (view-based, hosts a `WKWebView` so Mermaid and KaTeX can run) |
 | `Sources/TextPeekApp` | Host app that carries the extension |
 | `Sources/textpeek-render` | Test CLI: `textpeek-render <file> [out.html]` |
-| `Resources/vendor` | Bundled [Mermaid](https://mermaid.js.org) 11.17.2 (MIT), inlined only into pages that contain a Mermaid block |
+| `Resources/vendor` | Bundled [Mermaid](https://mermaid.js.org) 11.17.2 and [KaTeX](https://katex.org) 0.16.47 (both MIT, fonts inlined), added only to pages that use them. Refresh with `scripts/vendor.sh` |
 | `Resources/*.plist` | Info.plist templates; the UTI declarations decide which extensions go to TextPeek |
 
 To support a new file extension, add it to `UTImportedTypeDeclarations` in `Resources/App-Info.plist`,

@@ -71,6 +71,25 @@ enum Theme {
     .markdown-body details summary { cursor: pointer; }
     .markdown-body pre.mermaid { background: transparent; border: 0; padding: 0; text-align: center; white-space: pre; }
     .markdown-body pre.mermaid:not([data-processed]) { text-align: left; padding: 16px; background: var(--subtle); border: 1px solid var(--border); }
+    .markdown-body .math-display { display: block; margin: 0 0 16px; overflow-x: auto; overflow-y: hidden; text-align: center; }
+    .markdown-body .math-display:not(.katex-rendered), .markdown-body .math-inline:not(.katex-rendered) { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 85%; }
+
+    .markdown-alert { padding: 8px 16px; margin: 0 0 16px; border-left: .25em solid var(--alert); }
+    .markdown-alert > :last-child { margin-bottom: 0; }
+    .markdown-alert-title { display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--alert); margin-bottom: 4px !important; }
+    .markdown-alert-title svg { flex: none; }
+    .markdown-alert-note      { --alert: #0969da; }
+    .markdown-alert-tip       { --alert: #1a7f37; }
+    .markdown-alert-important { --alert: #8250df; }
+    .markdown-alert-warning   { --alert: #9a6700; }
+    .markdown-alert-caution   { --alert: #d1242f; }
+    @media (prefers-color-scheme: dark) {
+      .markdown-alert-note      { --alert: #4493f8; }
+      .markdown-alert-tip       { --alert: #3fb950; }
+      .markdown-alert-important { --alert: #ab7df8; }
+      .markdown-alert-warning   { --alert: #d29922; }
+      .markdown-alert-caution   { --alert: #f85149; }
+    }
     .front-matter { border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; background: var(--subtle); }
     .front-matter summary { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
     .front-matter pre { margin: 8px 0 0 !important; border: 0 !important; padding: 0 !important; }

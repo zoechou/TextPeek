@@ -4,7 +4,7 @@
 
 在 Finder 按空白鍵（Quick Look）就能預覽：
 
-- **Markdown**：完整 GFM 渲染（表格、待辦清單、刪除線、腳註、自動連結），支援 YAML / TOML front matter，程式碼區塊有語法高亮，可以畫 **Mermaid 圖表**
+- **Markdown**：完整 GFM 渲染（表格、待辦清單、刪除線、腳註、自動連結），支援 YAML / TOML front matter，程式碼區塊有語法高亮，可以畫 **Mermaid 圖表**，支援**數學公式**（`$…$`、`$$…$$`、```` ```math ````，使用 KaTeX）和 GitHub **提示區塊**（`> [!NOTE]`、`[!TIP]`、`[!IMPORTANT]`、`[!WARNING]`、`[!CAUTION]`）
 - **YAML / TOML / INI / .env**：語法高亮 + 行號
 - **大多數文字檔**：JSON、XML、Shell、Python、JS/TS、Swift、Go、Rust、C 家族、SQL、Lua、CSS、log……
 - 自動跟隨系統深色 / 淺色模式
@@ -51,10 +51,10 @@ App 只有 ad-hoc 簽章、沒有經過 notarize，所以 cask 會在 `postfligh
 | 路徑 | 用途 |
 |------|------|
 | `Sources/TextPeekCore` | 渲染核心：cmark-gfm（Markdown）、輕量語法高亮器、HTML/CSS 主題 |
-| `Sources/TextPeekPreview` | Quick Look 延伸功能（view-based，內含 `WKWebView`，讓 Mermaid 的 JavaScript 可以執行） |
+| `Sources/TextPeekPreview` | Quick Look 延伸功能（view-based，內含 `WKWebView`，讓 Mermaid 和 KaTeX 可以執行） |
 | `Sources/TextPeekApp` | 承載延伸功能的 host app |
 | `Sources/textpeek-render` | 測試用 CLI，用法：`textpeek-render <file> [out.html]` |
-| `Resources/vendor` | 內建的 [Mermaid](https://mermaid.js.org) 11.17.2（MIT 授權），只有含 Mermaid 區塊的頁面才會載入 |
+| `Resources/vendor` | 內建的 [Mermaid](https://mermaid.js.org) 11.17.2 和 [KaTeX](https://katex.org) 0.16.47（皆為 MIT 授權，字型已內嵌），只有用到的頁面才會載入。可用 `scripts/vendor.sh` 更新 |
 | `Resources/*.plist` | Info.plist 範本，裡面的 UTI 宣告決定哪些副檔名會交給 TextPeek |
 
 想支援新的副檔名：把它加進 `Resources/App-Info.plist` 的 `UTImportedTypeDeclarations`，

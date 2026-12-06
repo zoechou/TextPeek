@@ -54,3 +54,36 @@ sequenceDiagram
     Finder->>TextPeek: preparePreviewOfFile
     TextPeek-->>Finder: HTML
 ```
+
+## Math
+
+Inline: $E = mc^2$, $a_1 * b_2 + \{x\}$, and prices stay text: $5 and $10.
+
+$$
+\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}
+$$
+
+```math
+\begin{pmatrix} a & b \\ c & d \end{pmatrix}
+```
+
+Code is left alone: `$not_math$`
+
+## Alerts
+
+> [!NOTE]
+> Useful information that users should know.
+
+> [!TIP]
+> Helpful advice for doing things better.
+
+> [!IMPORTANT]
+> Key information users need to know.
+
+> [!WARNING]
+> Urgent info that needs immediate attention.
+
+> [!CAUTION]
+> Advises about risks or negative outcomes.
+
+> Regular quote, not an alert.
