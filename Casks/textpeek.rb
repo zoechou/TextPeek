@@ -2,10 +2,10 @@ cask "textpeek" do
   version "0.1.0"
   sha256 "REPLACE_WITH_SHA256"
 
-  url "https://github.com/zoechou-rzlv/TextPeek/releases/download/v#{version}/TextPeek-#{version}.zip"
+  url "https://github.com/zoechou/TextPeek/releases/download/v#{version}/TextPeek-#{version}.zip"
   name "TextPeek"
   desc "Quick Look previews for Markdown, YAML, TOML and other plain-text files"
-  homepage "https://github.com/zoechou-rzlv/TextPeek"
+  homepage "https://github.com/zoechou/TextPeek"
 
   depends_on macos: ">= :monterey"
   depends_on arch: :arm64

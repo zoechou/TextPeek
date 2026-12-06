@@ -11,7 +11,7 @@
 ## 安裝
 
 ```sh
-brew tap zoechou-rzlv/tap
+brew tap zoechou/tap
 brew install --cask textpeek
 ```
 
@@ -37,7 +37,7 @@ make render FILE=samples/README.md   # 不經過 Quick Look，直接在瀏覽器
 
 1. 修改 `VERSION`，推送 tag：`git tag v0.1.0 && git push --tags`
    GitHub Actions（`.github/workflows/release.yml`）會建置 app，並把 zip 上傳到 Release。
-2. 建立 tap repo `zoechou-rzlv/homebrew-tap`，把 `Casks/textpeek.rb` 放進它的 `Casks/` 目錄，
+2. 建立 tap repo `zoechou/homebrew-tap`，把 `Casks/textpeek.rb` 放進它的 `Casks/` 目錄，
    並把 `sha256` 換成 release zip 的值（本機可用 `make app && scripts/update-cask.sh`）。
 
 App 只有 ad-hoc 簽章、沒有經過 notarize，所以 cask 會在 `postflight` 移除 quarantine 屬性。
