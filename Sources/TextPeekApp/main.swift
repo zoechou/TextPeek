@@ -1,11 +1,10 @@
 import AppKit
 
-// Minimal host app. Its only job is to carry the Quick Look extension and tell the user how to enable it.
-final class AppDelegate: NSObject, NSApplicationDelegate {
-    var window: NSWindow!
+/// UI strings: English by default, Traditional Chinese when the user's preferred language is Chinese.
+enum L {
+    static let isChinese = Locale.preferredLanguages.first?.hasPrefix("zh") ?? false
 
-    func applicationDidFinishLaunching(_ notification: Notification) {
-        let text = NSTextField(wrappingLabelWithString: """
+    static let body = isChinese ? """
         TextPeek 已安裝。
 
         在 Finder 選取 Markdown、YAML、TOML、JSON 或原始碼檔案，按空白鍵即可預覽。
@@ -13,12 +12,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         如果沒有效果：
         1. 系統設定 → 一般 → 登入項目與延伸功能 → Quick Look，確認 TextPeek 已勾選
         2. 在終端機執行：qlmanage -r && qlmanage -r cache
-        """)
+        """ : """
+        TextPeek is installed.
+
+        Select a Markdown, YAML, TOML, JSON or source file in Finder and press Space to preview it.
+
+        If nothing happens:
+        1. System Settings → General → Login Items & Extensions → Quick Look: make sure TextPeek is enabled
+        2. Run in Terminal: qlmanage -r && qlmanage -r cache
+        """
+    static let openSettings = isChinese ? "打開延伸功能設定" : "Open Extensions Settings"
+    static let close = isChinese ? "關閉" : "Close"
+}
+
+// Minimal host app. Its only job is to carry the Quick Look extension and tell the user how to enable it.
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    var window: NSWindow!
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        let text = NSTextField(wrappingLabelWithString: L.body)
         text.font = .systemFont(ofSize: 13)
 
-        let settings = NSButton(title: "打開延伸功能設定", target: self, action: #selector(openSettings))
+        let settings = NSButton(title: L.openSettings, target: self, action: #selector(openSettings))
         settings.bezelStyle = .rounded
-        let quit = NSButton(title: "關閉", target: NSApp, action: #selector(NSApplication.terminate(_:)))
+        let quit = NSButton(title: L.close, target: NSApp, action: #selector(NSApplication.terminate(_:)))
         quit.bezelStyle = .rounded
         quit.keyEquivalent = "\r"
 

@@ -1,65 +1,67 @@
 # TextPeek
 
-在 Finder 按空白鍵（Quick Look）就能預覽：
+**English** | [繁體中文](README.zh-TW.md)
 
-- **Markdown**：完整 GFM 渲染（表格、待辦清單、刪除線、腳註、自動連結），支援 YAML / TOML front matter，程式碼區塊有語法高亮
-- **YAML / TOML / INI / .env**：語法高亮 + 行號
-- **大多數文字檔**：JSON、XML、Shell、Python、JS/TS、Swift、Go、Rust、C 家族、SQL、Lua、CSS、log……
-- 自動跟隨系統深色 / 淺色模式
-- Binary 檔會自動交回系統預設的預覽
+Press Space in Finder (Quick Look) to preview:
 
-## 安裝
+- **Markdown**: full GFM rendering (tables, task lists, strikethrough, footnotes, autolinks), YAML / TOML front matter, syntax-highlighted code blocks
+- **YAML / TOML / INI / .env**: syntax highlighting + line numbers
+- **Most text files**: JSON, XML, Shell, Python, JS/TS, Swift, Go, Rust, C family, SQL, Lua, CSS, logs…
+- Follows the system light / dark appearance
+- Binary files fall back to the default system preview
+
+## Install
 
 ```sh
 brew tap zoechou/tap
 brew install --cask textpeek
 ```
 
-裝好之後開一次 TextPeek.app。如果按空白鍵沒有反應：
+Open TextPeek.app once after installing. If pressing Space does nothing:
 
-1. 系統設定 → 一般 → 登入項目與延伸功能 → Quick Look → 勾選 **TextPeek**
-2. 執行 `qlmanage -r && qlmanage -r cache`
+1. System Settings → General → Login Items & Extensions → Quick Look → enable **TextPeek**
+2. Run `qlmanage -r && qlmanage -r cache`
 
-> 同一種檔案如果有好幾個 Quick Look 延伸功能（例如 QLMarkdown、Pique），macOS 只會用其中一個。
-> 想讓 TextPeek 生效，請在上面的設定頁取消勾選其他的延伸功能。
+> When several Quick Look extensions handle the same file type (e.g. QLMarkdown, Pique), macOS uses only one of them.
+> To use TextPeek, uncheck the other extensions in the settings pane above.
 
-## 從原始碼建置
+## Build from source
 
-只需要 Command Line Tools，**不需要 Xcode**：
+Only the Command Line Tools are needed — **no Xcode**:
 
 ```sh
-make app        # → dist/TextPeek.app、dist/TextPeek-<version>.zip
-make install    # 安裝到 ~/Applications 並註冊 Quick Look 延伸功能
-make render FILE=samples/README.md   # 不經過 Quick Look，直接在瀏覽器看渲染結果
+make app        # → dist/TextPeek.app, dist/TextPeek-<version>.zip
+make install    # install to ~/Applications and register the Quick Look extension
+make render FILE=samples/README.md   # render to HTML and open in a browser, bypassing Quick Look
 ```
 
-## 發佈到 Homebrew
+## Publishing to Homebrew
 
-1. 修改 `VERSION`，推送 tag：`git tag v0.1.0 && git push --tags`
-   GitHub Actions（`.github/workflows/release.yml`）會建置 app，並把 zip 上傳到 Release。
-2. 建立 tap repo `zoechou/homebrew-tap`，把 `Casks/textpeek.rb` 放進它的 `Casks/` 目錄，
-   並把 `sha256` 換成 release zip 的值（本機可用 `make app && scripts/update-cask.sh`）。
+1. Update `VERSION`, then push a tag: `git tag v0.1.0 && git push --tags`.
+   GitHub Actions (`.github/workflows/release.yml`) builds the app and uploads the zip to a Release.
+2. Create the tap repo `zoechou/homebrew-tap`, put `Casks/textpeek.rb` in its `Casks/` directory,
+   and set `sha256` to the release zip's checksum (locally: `make app && scripts/update-cask.sh`).
 
-App 只有 ad-hoc 簽章、沒有經過 notarize，所以 cask 會在 `postflight` 移除 quarantine 屬性。
-如果之後有 Apple Developer ID，可以用 `SIGN_IDENTITY="Developer ID Application: …" scripts/build-app.sh` 正式簽章，
-再加上 notarize，就可以拿掉 postflight 這一步。
+The app is ad-hoc signed and not notarized, so the cask removes the quarantine attribute in `postflight`.
+With an Apple Developer ID you can sign properly via `SIGN_IDENTITY="Developer ID Application: …" scripts/build-app.sh`,
+notarize, and drop the postflight step.
 
-## 架構
+## Architecture
 
-| 路徑 | 用途 |
-|------|------|
-| `Sources/TextPeekCore` | 渲染核心：cmark-gfm（Markdown）、輕量語法高亮器、HTML/CSS 主題 |
-| `Sources/TextPeekPreview` | Quick Look 延伸功能（`QLPreviewProvider`，以 data-based 方式回傳 HTML） |
-| `Sources/TextPeekApp` | 承載延伸功能的 host app |
-| `Sources/textpeek-render` | 測試用 CLI，用法：`textpeek-render <file> [out.html]` |
-| `Resources/*.plist` | Info.plist 範本，裡面的 UTI 宣告決定哪些副檔名會交給 TextPeek |
+| Path | Purpose |
+|------|---------|
+| `Sources/TextPeekCore` | Rendering core: cmark-gfm (Markdown), lightweight syntax highlighter, HTML/CSS theme |
+| `Sources/TextPeekPreview` | Quick Look extension (`QLPreviewProvider`, data-based HTML reply) |
+| `Sources/TextPeekApp` | Host app that carries the extension |
+| `Sources/textpeek-render` | Test CLI: `textpeek-render <file> [out.html]` |
+| `Resources/*.plist` | Info.plist templates; the UTI declarations decide which extensions go to TextPeek |
 
-想支援新的副檔名：把它加進 `Resources/App-Info.plist` 的 `UTImportedTypeDeclarations`，
-再到 `Sources/TextPeekCore/Language.swift` 對應語言。
+To support a new file extension, add it to `UTImportedTypeDeclarations` in `Resources/App-Info.plist`,
+then map it to a language in `Sources/TextPeekCore/Language.swift`.
 
-## 已知限制
+## Known limitations
 
-- **沒有副檔名的檔案**（`Makefile`、`LICENSE` 等）的 UTI 是 `public.data`，macOS 不讓第三方延伸功能接手這類檔案。
-- 預覽的 HTML 不能執行 JavaScript，所以語法高亮是在 Swift 端產生的，屬於近似的高亮。
-- Markdown 裡的相對路徑圖片會嘗試內嵌，但 Quick Look sandbox 通常只允許讀取正在預覽的那個檔案，所以圖片可能顯示不出來。
-- 超過 2 MB 的檔案只會顯示前 2 MB。
+- **Files without an extension** (`Makefile`, `LICENSE`, …) have the UTI `public.data`, which macOS doesn't let third-party extensions handle.
+- JavaScript can't run in the preview HTML, so highlighting is generated in Swift and is approximate.
+- Relative image paths in Markdown are inlined when possible, but the Quick Look sandbox usually only allows reading the previewed file, so images may not show.
+- Files larger than 2 MB show only the first 2 MB.
