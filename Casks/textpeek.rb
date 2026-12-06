@@ -1,6 +1,6 @@
 cask "textpeek" do
   version "0.1.0"
-  sha256 "REPLACE_WITH_SHA256"
+  sha256 "78ed54e13dbbd10a6cd89724d9b2febf8859db2e427f151073aa21cff2549b43"
 
   url "https://github.com/zoechou/TextPeek/releases/download/v#{version}/TextPeek-#{version}.zip"
   name "TextPeek"
