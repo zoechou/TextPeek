@@ -1,0 +1,18 @@
+[package]
+name = "demo"            # crate name
+version = "0.1.0"
+edition = "2021"
+authors = ["Zoe <z@example.com>"]
+released = 1979-05-27T07:32:00Z
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+"quoted.key" = 'C:\path\literal'
+desc = """
+multi
+line"""
+
+[[bin]]
+name = "tool"
+enabled = true
+ratio = -3.14
