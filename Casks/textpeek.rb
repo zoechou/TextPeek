@@ -7,19 +7,21 @@ cask "textpeek" do
   desc "Quick Look previews for Markdown, YAML, TOML and other plain-text files"
   homepage "https://github.com/zoechou/TextPeek"
 
-  depends_on macos: ">= :monterey"
   depends_on arch: :arm64
+  depends_on macos: :monterey
 
   app "TextPeek.app"
 
   # The app is ad-hoc signed (not notarized): drop the quarantine flag so Gatekeeper
   # does not block the Quick Look extension, then register it with the system.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/TextPeek.app"]
-    system_command "/usr/bin/pluginkit",
-                   args: ["-a", "#{appdir}/TextPeek.app/Contents/PlugIns/TextPeekPreview.appex"]
-    system_command "/usr/bin/qlmanage", args: ["-r"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/TextPeek.app"],
+        must_succeed: false
+    run "/usr/bin/pluginkit",
+        args:         ["-a", "{{appdir}}/TextPeek.app/Contents/PlugIns/TextPeekPreview.appex"],
+        must_succeed: false
+    run "/usr/bin/qlmanage", args: ["-r"], must_succeed: false
   end
 
   uninstall quit: "com.zoechou.TextPeek"
