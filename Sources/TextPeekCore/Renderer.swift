@@ -53,6 +53,9 @@ public enum Renderer {
                 fm = "<details class=\"front-matter\" open><summary>Front matter</summary><pre class=\"hl\"><code>\(lines)</code></pre></details>"
             }
             body = "\(notice)<article class=\"markdown-body\">\(fm)\(html)</article>"
+            if html.contains("<pre class=\"mermaid\">"), let script = Assets.mermaidScript {
+                body += Assets.mermaidBootstrap(script)
+            }
         } else {
             var lines = Highlighter.highlight(normalized, language: language)
             if lines.count > 1, lines.last == "" { lines.removeLast() }   // trailing newline

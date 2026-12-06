@@ -38,3 +38,19 @@ def hello(name: str) -> None:
 [^1]: 這是腳註。
 
 <details><summary>展開</summary>隱藏內容</details>
+
+## Mermaid
+
+```mermaid
+flowchart LR
+    A[Finder] -->|Space| B(Quick Look)
+    B --> C{TextPeek}
+    C -->|.md| D[Markdown + Mermaid]
+    C -->|.yaml / .toml| E[Highlighted source]
+```
+
+```mermaid
+sequenceDiagram
+    Finder->>TextPeek: preparePreviewOfFile
+    TextPeek-->>Finder: HTML
+```

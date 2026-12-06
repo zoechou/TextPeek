@@ -49,7 +49,9 @@ sed -e "s/__BUNDLE_ID__/$EXT_ID/g" -e "s/__VERSION__/$VERSION/g" \
     -e "s/__BUILD__/$BUILD_NUMBER/g" -e "s/__MIN_MACOS__/$MIN_MACOS/g" \
     Resources/Preview-Info.plist > "$APPEX/Contents/Info.plist"
 plutil -lint "$APP/Contents/Info.plist" "$APPEX/Contents/Info.plist" >/dev/null
-[ -f Resources/AppIcon.icns ] && cp Resources/AppIcon.icns "$APP/Contents/Resources/"
+if [ -f Resources/AppIcon.icns ]; then cp Resources/AppIcon.icns "$APP/Contents/Resources/"; fi
+mkdir -p "$APPEX/Contents/Resources"
+cp Resources/vendor/mermaid.min.js Resources/vendor/mermaid.LICENSE "$APPEX/Contents/Resources/"
 
 # ---------- Sign (extension first, then the app) ----------
 echo "==> Signing with identity: $SIGN_IDENTITY"

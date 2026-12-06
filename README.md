@@ -4,7 +4,7 @@
 
 Press Space in Finder (Quick Look) to preview:
 
-- **Markdown**: full GFM rendering (tables, task lists, strikethrough, footnotes, autolinks), YAML / TOML front matter, syntax-highlighted code blocks
+- **Markdown**: full GFM rendering (tables, task lists, strikethrough, footnotes, autolinks), YAML / TOML front matter, syntax-highlighted code blocks, **Mermaid diagrams**
 - **YAML / TOML / INI / .env**: syntax highlighting + line numbers
 - **Most text files**: JSON, XML, Shell, Python, JS/TS, Swift, Go, Rust, C family, SQL, Lua, CSS, logs…
 - Follows the system light / dark appearance
@@ -51,9 +51,10 @@ notarize, and drop the postflight step.
 | Path | Purpose |
 |------|---------|
 | `Sources/TextPeekCore` | Rendering core: cmark-gfm (Markdown), lightweight syntax highlighter, HTML/CSS theme |
-| `Sources/TextPeekPreview` | Quick Look extension (`QLPreviewProvider`, data-based HTML reply) |
+| `Sources/TextPeekPreview` | Quick Look extension (view-based, hosts a `WKWebView` so Mermaid's JavaScript can run) |
 | `Sources/TextPeekApp` | Host app that carries the extension |
 | `Sources/textpeek-render` | Test CLI: `textpeek-render <file> [out.html]` |
+| `Resources/vendor` | Bundled [Mermaid](https://mermaid.js.org) 11.17.2 (MIT), inlined only into pages that contain a Mermaid block |
 | `Resources/*.plist` | Info.plist templates; the UTI declarations decide which extensions go to TextPeek |
 
 To support a new file extension, add it to `UTImportedTypeDeclarations` in `Resources/App-Info.plist`,
@@ -62,6 +63,6 @@ then map it to a language in `Sources/TextPeekCore/Language.swift`.
 ## Known limitations
 
 - **Files without an extension** (`Makefile`, `LICENSE`, …) have the UTI `public.data`, which macOS doesn't let third-party extensions handle.
-- JavaScript can't run in the preview HTML, so highlighting is generated in Swift and is approximate.
+- Syntax highlighting is generated in Swift and is approximate.
 - Relative image paths in Markdown are inlined when possible, but the Quick Look sandbox usually only allows reading the previewed file, so images may not show.
 - Files larger than 2 MB show only the first 2 MB.

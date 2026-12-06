@@ -15,10 +15,10 @@
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionPointIdentifier</key><string>com.apple.quicklook.preview</string>
-		<key>NSExtensionPrincipalClass</key><string>TextPeekPreviewProvider</string>
+		<key>NSExtensionPrincipalClass</key><string>TextPeekPreviewViewController</string>
 		<key>NSExtensionAttributes</key>
 		<dict>
-			<key>QLIsDataBasedPreview</key><true/>
+			<key>QLIsDataBasedPreview</key><false/>
 			<key>QLSupportsSearchableItems</key><false/>
 			<key>QLSupportedContentTypes</key>
 			<array>

@@ -27,6 +27,7 @@ let package = Package(
             linkerSettings: [
                 .unsafeFlags(["-Xlinker", "-e", "-Xlinker", "_NSExtensionMain"]),
                 .linkedFramework("QuickLookUI"),
+                .linkedFramework("WebKit"),
             ]
         ),
         // Host app that carries the extension.

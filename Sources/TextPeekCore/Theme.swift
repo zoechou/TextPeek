@@ -69,6 +69,8 @@ enum Theme {
     .markdown-body del { color: var(--muted); }
     .markdown-body .footnotes { font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 32px; }
     .markdown-body details summary { cursor: pointer; }
+    .markdown-body pre.mermaid { background: transparent; border: 0; padding: 0; text-align: center; white-space: pre; }
+    .markdown-body pre.mermaid:not([data-processed]) { text-align: left; padding: 16px; background: var(--subtle); border: 1px solid var(--border); }
     .front-matter { border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; background: var(--subtle); }
     .front-matter summary { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
     .front-matter pre { margin: 8px 0 0 !important; border: 0 !important; padding: 0 !important; }

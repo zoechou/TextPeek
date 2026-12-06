@@ -66,7 +66,10 @@ enum Markdown {
             result += ns.substring(with: NSRange(location: last, length: m.range.location - last))
             let langName = ns.substring(with: m.range(at: 1))
             let escaped = ns.substring(with: m.range(at: 2))
-            if let lang = Language.fromFenceName(langName) {
+            if langName.lowercased() == "mermaid" {
+                // Rendered client-side by mermaid.js; the source stays visible if scripts can't run.
+                result += "<pre class=\"mermaid\">\(escaped)</pre>"
+            } else if let lang = Language.fromFenceName(langName) {
                 let code = HTML.unescape(escaped)
                 let body = Highlighter.highlight(code, language: lang).joined(separator: "\n")
                 result += "<pre class=\"hl\"><code class=\"language-\(HTML.escape(langName))\">\(body)</code></pre>"

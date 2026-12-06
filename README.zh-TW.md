@@ -4,7 +4,7 @@
 
 在 Finder 按空白鍵（Quick Look）就能預覽：
 
-- **Markdown**：完整 GFM 渲染（表格、待辦清單、刪除線、腳註、自動連結），支援 YAML / TOML front matter，程式碼區塊有語法高亮
+- **Markdown**：完整 GFM 渲染（表格、待辦清單、刪除線、腳註、自動連結），支援 YAML / TOML front matter，程式碼區塊有語法高亮，可以畫 **Mermaid 圖表**
 - **YAML / TOML / INI / .env**：語法高亮 + 行號
 - **大多數文字檔**：JSON、XML、Shell、Python、JS/TS、Swift、Go、Rust、C 家族、SQL、Lua、CSS、log……
 - 自動跟隨系統深色 / 淺色模式
@@ -51,9 +51,10 @@ App 只有 ad-hoc 簽章、沒有經過 notarize，所以 cask 會在 `postfligh
 | 路徑 | 用途 |
 |------|------|
 | `Sources/TextPeekCore` | 渲染核心：cmark-gfm（Markdown）、輕量語法高亮器、HTML/CSS 主題 |
-| `Sources/TextPeekPreview` | Quick Look 延伸功能（`QLPreviewProvider`，以 data-based 方式回傳 HTML） |
+| `Sources/TextPeekPreview` | Quick Look 延伸功能（view-based，內含 `WKWebView`，讓 Mermaid 的 JavaScript 可以執行） |
 | `Sources/TextPeekApp` | 承載延伸功能的 host app |
 | `Sources/textpeek-render` | 測試用 CLI，用法：`textpeek-render <file> [out.html]` |
+| `Resources/vendor` | 內建的 [Mermaid](https://mermaid.js.org) 11.17.2（MIT 授權），只有含 Mermaid 區塊的頁面才會載入 |
 | `Resources/*.plist` | Info.plist 範本，裡面的 UTI 宣告決定哪些副檔名會交給 TextPeek |
 
 想支援新的副檔名：把它加進 `Resources/App-Info.plist` 的 `UTImportedTypeDeclarations`，
@@ -62,6 +63,6 @@ App 只有 ad-hoc 簽章、沒有經過 notarize，所以 cask 會在 `postfligh
 ## 已知限制
 
 - **沒有副檔名的檔案**（`Makefile`、`LICENSE` 等）的 UTI 是 `public.data`，macOS 不讓第三方延伸功能接手這類檔案。
-- 預覽的 HTML 不能執行 JavaScript，所以語法高亮是在 Swift 端產生的，屬於近似的高亮。
+- 語法高亮是在 Swift 端產生的，屬於近似的高亮。
 - Markdown 裡的相對路徑圖片會嘗試內嵌，但 Quick Look sandbox 通常只允許讀取正在預覽的那個檔案，所以圖片可能顯示不出來。
 - 超過 2 MB 的檔案只會顯示前 2 MB。
